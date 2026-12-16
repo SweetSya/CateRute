@@ -20,6 +20,7 @@ import { index as customersIndex } from '@/routes/customers';
 import { index as dailyOrdersIndex } from '@/routes/daily-orders';
 import { index as dispatchIndex } from '@/routes/dispatch';
 import { index as kitchenSheetIndex } from '@/routes/kitchen-sheet';
+import { index as labelsIndex } from '@/routes/labels';
 import { index as settingsIndex } from '@/routes/settings';
 import { index as subscriptionsIndex } from '@/routes/subscriptions';
 
@@ -47,9 +48,8 @@ const navItems = computed<SidebarItem[]>(() => {
             {
                 key: 'labels',
                 label: 'Cetak Label',
-                href: null,
+                href: labelsIndex.url(),
                 icon: Printer,
-                badge: 'Fase 7',
             },
         ];
     }
@@ -103,9 +103,8 @@ const navItems = computed<SidebarItem[]>(() => {
         {
             key: 'labels',
             label: 'Cetak Label',
-            href: null,
+            href: labelsIndex.url(),
             icon: Printer,
-            badge: 'Fase 7',
         },
         {
             key: 'settings',

@@ -23,6 +23,7 @@ import { useKitchen } from '@/composables/useKitchen';
 import { logout } from '@/routes';
 import { index as customersIndex } from '@/routes/customers';
 import { index as dailyOrdersIndex } from '@/routes/daily-orders';
+import { index as labelsIndex } from '@/routes/labels';
 import { index as settingsIndex } from '@/routes/settings';
 import { index as subscriptionsIndex } from '@/routes/subscriptions';
 
@@ -112,15 +113,16 @@ function handleLogout(): void {
                     </span>
                 </Link>
 
-                <div
-                    class="flex items-center justify-between rounded-xl border border-border/70 bg-secondary/50 px-3.5 py-3 text-sm text-muted-foreground"
+                <Link
+                    :href="labelsIndex.url()"
+                    class="flex items-center justify-between rounded-xl border border-border bg-white px-3.5 py-3 text-sm font-medium text-foreground transition-colors hover:bg-primary-soft hover:text-primary-dark"
+                    @click="emit('update:open', false)"
                 >
                     <span class="flex items-center gap-2.5">
-                        <Printer class="size-4" />
+                        <Printer class="size-4 text-primary" />
                         <span>Cetak Label</span>
                     </span>
-                    <Badge variant="outline">Fase 7</Badge>
-                </div>
+                </Link>
 
                 <Link
                     v-if="isManager"

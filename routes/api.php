@@ -1,13 +1,16 @@
 <?php
 
 use App\Http\Controllers\Api\CoordinateController;
+use App\Http\Controllers\Api\CourierDeliveryController;
 use App\Http\Controllers\Api\CustomerController;
 use App\Http\Controllers\Api\DailyOrderController;
+use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\DietaryTagController;
 use App\Http\Controllers\Api\DispatchController;
 use App\Http\Controllers\Api\FileController;
 use App\Http\Controllers\Api\KitchenSettingController;
 use App\Http\Controllers\Api\KitchenSheetController;
+use App\Http\Controllers\Api\LabelController;
 use App\Http\Controllers\Api\SubscriptionController;
 use App\Http\Controllers\Api\SubscriptionPlanController;
 use App\Http\Controllers\Api\SubscriptionSkipController;
@@ -25,9 +28,16 @@ Route::middleware(['web', 'auth', 'kitchen.active'])->group(function (): void {
 
     Route::middleware('role:owner,admin,kitchen_staff')->group(function (): void {
         Route::get('/kitchen-sheet', [KitchenSheetController::class, 'show'])->name('api.kitchen-sheet.show');
+        Route::get('/labels', [LabelController::class, 'show'])->name('api.labels.show');
+    });
+
+    Route::middleware('role:courier')->prefix('courier')->name('api.courier.')->group(function (): void {
+        Route::get('/assignments', [CourierDeliveryController::class, 'assignments'])->name('assignments');
+        Route::post('/deliveries/{delivery}/deliver', [CourierDeliveryController::class, 'deliver'])->name('deliveries.deliver');
     });
 
     Route::middleware('role:owner,admin')->group(function (): void {
+        Route::get('/dashboard', [DashboardController::class, 'index'])->name('api.dashboard.index');
         Route::apiResource('customers', CustomerController::class)
             ->only(['index', 'show', 'store', 'update', 'destroy'])
             ->names('api.customers');

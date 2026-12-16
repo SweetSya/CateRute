@@ -200,7 +200,7 @@ flowchart TD
 
 ## Fase 7 — Cetak Stiker Label (F-09, F-10), Mode Kurir (F-11) & Dashboard Monitoring
 
-**Status:** `[ ] Belum Mulai`  
+**Status:** `[x] Selesai`  
 **Target:** Seluruh alur *Route-Synced Packing* hingga eksekusi pengantaran 1-per-1 oleh kurir dan pemantauan progres admin selesai end-to-end.
 
 ### Deliverables
@@ -217,10 +217,10 @@ flowchart TD
   - `Pages/Dashboard/` (`index.vue`, `api.ts`, `skeletons.vue`): ringkasan porsi & kloter hari ini, progres bar per Time Slot & per Zona (misal *Kloter Siang — Z1 (K-Budi): 14/15 terkirim*), serta tombol cepat ke Kitchen Sheet & Dispatch.
 
 ### Definition of Done (DoD)
-- [ ] Kurir tanpa penugasan hari ini melihat layar **Standby**.
-- [ ] Pest test memverifikasi Kurir A tidak bisa mengakses atau menandai terkirim delivery milik Kurir B (dalam dapur sama maupun dapur berbeda → `403`/`404`).
-- [ ] Saat titik terakhir di zona ditandai terkirim, status `dispatch_zones` otomatis menjadi `completed`, dan bila semua zona selesai, `dispatch_batches` otomatis menjadi `completed`.
-- [ ] Preview cetak label teruji rapi di browser untuk format thermal & A4.
+- [x] Kurir tanpa penugasan hari ini melihat layar **Standby**.
+- [x] Pest test memverifikasi Kurir A tidak bisa mengakses atau menandai terkirim delivery milik Kurir B (dalam dapur sama maupun dapur berbeda → `403`/`404`).
+- [x] Saat titik terakhir di zona ditandai terkirim, status `dispatch_zones` otomatis menjadi `completed`, dan bila semua zona selesai, `dispatch_batches` otomatis menjadi `completed`.
+- [x] Preview cetak label teruji rapi di browser untuk format thermal & A4.
 
 ---
 
