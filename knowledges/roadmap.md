@@ -173,7 +173,7 @@ flowchart TD
 
 ## Fase 6 — Auto-Zoning, Optimasi Rute Haversine, Preview GMaps & Lock Route (F-06, F-07, F-08)
 
-**Status:** `[ ] Belum Mulai`  
+**Status:** `[x] Selesai`  
 **Target:** Mesin *zero-cost routing* otomatis membentuk jumlah zona seefisien mungkin, mengurutkan rute terdekat-ke-terjauh di tiap zona, memungkinkan override manual, preview di Google Maps, dan mengunci rute.
 
 ### Deliverables
@@ -192,9 +192,9 @@ flowchart TD
   - `index.vue`, `api.ts`, `skeletons.vue`, `components/ZoneSummaryHeader.vue`, `ZoneRouteCard.vue` (urutan `#01..#N`, drag-and-drop, pindah zona, tombol Preview GMaps), `AssignCourierSheet.vue`.
 
 ### Definition of Done (DoD)
-- [ ] Unit test `RoutingEngineService`: 100 titik selesai < 100 ms, tidak ada zona yang melebihi batas kotak/titik, tidak ada titik yang hilang/duplikat, dan 2-opt memperpendek/mempertahankan jarak rute.
-- [ ] Preview Google Maps menghasilkan URL koordinat murni (`lat,lng`) tanpa teks alamat, otomatis terpecah jika >10 stops.
-- [ ] Setelah batch berstatus `locked`, perubahan urutan/sinkronisasi draft ditolak kecuali dibuka kembali oleh Admin sebelum pengantaran dimulai.
+- [x] Unit test `RoutingEngineService`: 100 titik selesai < 100 ms, tidak ada zona yang melebihi batas kotak/titik, tidak ada titik yang hilang/duplikat, dan 2-opt memperpendek/mempertahankan jarak rute.
+- [x] Preview Google Maps menghasilkan URL koordinat murni (`lat,lng`) tanpa teks alamat, otomatis terpecah jika >10 stops.
+- [x] Setelah batch berstatus `locked`, perubahan urutan/sinkronisasi draft ditolak kecuali dibuka kembali oleh Admin sebelum pengantaran dimulai.
 
 ---
 

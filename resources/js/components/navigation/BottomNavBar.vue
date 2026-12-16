@@ -12,6 +12,7 @@ import type { Component } from 'vue';
 import { useKitchen } from '@/composables/useKitchen';
 import { dashboard } from '@/routes';
 import { index as dailyOrdersIndex } from '@/routes/daily-orders';
+import { index as dispatchIndex } from '@/routes/dispatch';
 import { index as kitchenSheetIndex } from '@/routes/kitchen-sheet';
 import { index as subscriptionsIndex } from '@/routes/subscriptions';
 
@@ -80,9 +81,8 @@ const items = computed<NavItem[]>(() => {
         {
             key: 'dispatch',
             label: 'Rute',
-            href: null,
+            href: dispatchIndex.url(),
             icon: RouteIcon,
-            comingSoon: true,
         },
         {
             key: 'more',

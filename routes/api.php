@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\CoordinateController;
 use App\Http\Controllers\Api\CustomerController;
 use App\Http\Controllers\Api\DailyOrderController;
 use App\Http\Controllers\Api\DietaryTagController;
+use App\Http\Controllers\Api\DispatchController;
 use App\Http\Controllers\Api\FileController;
 use App\Http\Controllers\Api\KitchenSettingController;
 use App\Http\Controllers\Api\KitchenSheetController;
@@ -43,6 +44,16 @@ Route::middleware(['web', 'auth', 'kitchen.active'])->group(function (): void {
             ->only(['index', 'show', 'store', 'update', 'destroy'])
             ->parameters(['daily-orders' => 'dailyOrder'])
             ->names('api.daily-orders');
+
+        Route::prefix('dispatch')->name('api.dispatch.')->group(function (): void {
+            Route::get('/', [DispatchController::class, 'show'])->name('show');
+            Route::post('/generate', [DispatchController::class, 'generate'])->name('generate');
+            Route::patch('/zones/{dispatchZone}/courier', [DispatchController::class, 'assignCourier'])->name('zones.courier');
+            Route::patch('/zones/{dispatchZone}/reorder', [DispatchController::class, 'reorder'])->name('zones.reorder');
+            Route::patch('/deliveries/{delivery}/move', [DispatchController::class, 'moveDelivery'])->name('deliveries.move');
+            Route::post('/{dispatchBatch}/lock', [DispatchController::class, 'lock'])->name('lock');
+            Route::post('/{dispatchBatch}/unlock', [DispatchController::class, 'unlock'])->name('unlock');
+        });
     });
 
     Route::middleware('role:owner,admin')->prefix('settings')->name('api.settings.')->group(function (): void {

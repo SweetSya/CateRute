@@ -18,6 +18,7 @@ import { useKitchen } from '@/composables/useKitchen';
 import { dashboard, logout } from '@/routes';
 import { index as customersIndex } from '@/routes/customers';
 import { index as dailyOrdersIndex } from '@/routes/daily-orders';
+import { index as dispatchIndex } from '@/routes/dispatch';
 import { index as kitchenSheetIndex } from '@/routes/kitchen-sheet';
 import { index as settingsIndex } from '@/routes/settings';
 import { index as subscriptionsIndex } from '@/routes/subscriptions';
@@ -96,9 +97,8 @@ const navItems = computed<SidebarItem[]>(() => {
         {
             key: 'dispatch',
             label: 'Auto-Zoning & Rute',
-            href: null,
+            href: dispatchIndex.url(),
             icon: RouteIcon,
-            badge: 'Fase 6',
         },
         {
             key: 'labels',

@@ -5,6 +5,7 @@ use App\Http\Controllers\Web\CourierController;
 use App\Http\Controllers\Web\CustomerController;
 use App\Http\Controllers\Web\DailyOrderController;
 use App\Http\Controllers\Web\DashboardController;
+use App\Http\Controllers\Web\DispatchController;
 use App\Http\Controllers\Web\KitchenSheetController;
 use App\Http\Controllers\Web\SettingsController;
 use App\Http\Controllers\Web\SubscriptionController;
@@ -63,6 +64,10 @@ Route::middleware(['auth', 'kitchen.active'])->group(function (): void {
     Route::get('/kitchen-sheet', [KitchenSheetController::class, 'index'])
         ->middleware('role:owner,admin,kitchen_staff')
         ->name('kitchen-sheet.index');
+
+    Route::get('/dispatch', [DispatchController::class, 'index'])
+        ->middleware('role:owner,admin')
+        ->name('dispatch.index');
 
     Route::get('/courier', [CourierController::class, 'index'])
         ->middleware('role:courier')
