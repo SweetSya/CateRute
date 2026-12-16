@@ -4,6 +4,7 @@ use App\Http\Controllers\Web\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Web\CourierController;
 use App\Http\Controllers\Web\DashboardController;
 use App\Http\Controllers\Web\KitchenSheetController;
+use App\Http\Controllers\Web\SettingsController;
 use App\Models\User;
 use App\Services\Domain\AuthService;
 use Illuminate\Http\RedirectResponse;
@@ -31,6 +32,10 @@ Route::middleware(['auth', 'kitchen.active'])->group(function (): void {
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->middleware('role:owner,admin')
         ->name('dashboard');
+
+    Route::get('/settings', [SettingsController::class, 'index'])
+        ->middleware('role:owner,admin')
+        ->name('settings.index');
 
     Route::get('/kitchen-sheet', [KitchenSheetController::class, 'index'])
         ->middleware('role:owner,admin,kitchen_staff')

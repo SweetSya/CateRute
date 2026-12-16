@@ -89,7 +89,7 @@ flowchart TD
 
 ## Fase 2 — Master Konfigurasi Dapur & Manajemen Tim/Kurir (F-01)
 
-**Status:** `[ ] Belum Mulai`  
+**Status:** `[x] Selesai`  
 **Target:** Admin/Owner dapat mengatur penuh profil dapur, model operasional, koordinat Hub Titik 0, *Time Slots*, tag pantangan, template paket, dan akun staf/kurir.
 
 ### Deliverables
@@ -103,8 +103,8 @@ flowchart TD
   - `index.vue`, `api.ts`, `skeletons.vue`, dan komponen tab (`KitchenProfileTab`, `TimeSlotsTab`, `DietaryTagsTab`, `SubscriptionPlansTab`, `TeamMembersTab`).
 
 ### Definition of Done (DoD)
-- [ ] Perubahan `order_mode` langsung menyesuaikan menu navigasi yang tampil (misal tab Langganan disembunyikan pada mode `daily_order`).
-- [ ] Seluruh endpoint CRUD lolos Pest feature test termasuk uji proteksi *cross-kitchen* & *unique* per `kitchen_id`.
+- [x] Perubahan `order_mode` langsung menyesuaikan menu navigasi yang tampil (misal tab Langganan disembunyikan pada mode `daily_order`).
+- [x] Seluruh endpoint CRUD lolos Pest feature test termasuk uji proteksi *cross-kitchen* & *unique* per `kitchen_id`.
 
 ---
 

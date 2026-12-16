@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { router } from '@inertiajs/vue3';
+import { Link, router } from '@inertiajs/vue3';
 import { LogOut, Printer, Settings, Store, Users } from 'lucide-vue-next';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/sheet';
 import { useKitchen } from '@/composables/useKitchen';
 import { logout } from '@/routes';
+import { index as settingsIndex } from '@/routes/settings';
 
 const props = defineProps<{
     open: boolean;
@@ -84,16 +85,17 @@ function handleLogout(): void {
                     <Badge variant="outline">Fase 7</Badge>
                 </div>
 
-                <div
+                <Link
                     v-if="isManager"
-                    class="flex items-center justify-between rounded-xl border border-border/70 bg-secondary/50 px-3.5 py-3 text-sm text-muted-foreground"
+                    :href="settingsIndex.url()"
+                    class="flex items-center justify-between rounded-xl border border-border bg-white px-3.5 py-3 text-sm font-medium text-foreground transition-colors hover:bg-primary-soft hover:text-primary-dark"
+                    @click="emit('update:open', false)"
                 >
                     <span class="flex items-center gap-2.5">
-                        <Settings class="size-4" />
+                        <Settings class="size-4 text-primary" />
                         <span>Pengaturan Dapur</span>
                     </span>
-                    <Badge variant="outline">Fase 2</Badge>
-                </div>
+                </Link>
             </div>
 
             <Button
