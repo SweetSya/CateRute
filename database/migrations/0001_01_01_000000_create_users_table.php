@@ -13,12 +13,22 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('kitchen_id')->constrained()->cascadeOnDelete();
             $table->string('name');
             $table->string('email')->unique();
+            $table->string('phone', 30)->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->string('role', 30)->default('admin');
+            $table->string('courier_code', 20)->nullable();
+            $table->unsignedSmallInteger('max_boxes_override')->nullable();
+            $table->unsignedSmallInteger('max_stops_override')->nullable();
+            $table->boolean('is_active')->default(true);
             $table->rememberToken();
             $table->timestamps();
+
+            $table->unique(['kitchen_id', 'courier_code']);
+            $table->index(['kitchen_id', 'role', 'is_active']);
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {

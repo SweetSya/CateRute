@@ -31,7 +31,7 @@ flowchart TD
 
 ## Fase 0 — Fondasi Database Multi-Tenant & Reusable Core Services
 
-**Status:** `[ ] Belum Mulai`  
+**Status:** `[x] Selesai`  
 **Target:** Seluruh skema 15 tabel, isolasi tenant `kitchen_id`, arsitektur `api.php`, dan *Reusable Services* inti siap dan teruji secara otomatis sebelum masuk ke UI.
 
 ### Deliverables
@@ -51,11 +51,11 @@ flowchart TD
   - `GoogleMapsUrlService` (Preview Multi-Stop chunk <=10 titik & Single-Stop Kurir)
 
 ### Definition of Done (DoD)
-- [ ] `php artisan migrate:fresh --seed` berjalan mulus tanpa error.
-- [ ] Pest test membuktikan isolasi `BelongsToKitchen` (Kitchen A tidak dapat membaca/mengubah record Kitchen B).
-- [ ] Pest test `FileManagerService` membuktikan upload, replace, delete, dan penolakan *cross-kitchen* & *path traversal* (`403`/`404`).
-- [ ] Unit test `CoordinateParserService` dan `GoogleMapsUrlService` lulus untuk berbagai format tautan Google Maps/WA dan chunking >10 titik.
-- [ ] `vendor/bin/pint --dirty --format agent` & `composer run types:check` lulus tanpa error.
+- [x] `php artisan migrate:fresh --seed` berjalan mulus tanpa error.
+- [x] Pest test membuktikan isolasi `BelongsToKitchen` (Kitchen A tidak dapat membaca/mengubah record Kitchen B).
+- [x] Pest test `FileManagerService` membuktikan upload, replace, delete, dan penolakan *cross-kitchen* & *path traversal* (`403`/`404`).
+- [x] Unit test `CoordinateParserService` dan `GoogleMapsUrlService` lulus untuk berbagai format tautan Google Maps/WA dan chunking >10 titik.
+- [x] `vendor/bin/pint --dirty --format agent` & `composer run types:check` lulus tanpa error.
 
 ---
 
