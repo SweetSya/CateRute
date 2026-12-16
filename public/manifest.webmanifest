@@ -1,0 +1,23 @@
+{
+    "name": "KaterRute — Manajemen Katering & Optimasi Rute",
+    "short_name": "KaterRute",
+    "description": "Manajemen langganan, order harian, kitchen sheet, auto-zoning Haversine, dan mode kurir katering.",
+    "start_url": "/",
+    "display": "standalone",
+    "orientation": "portrait-primary",
+    "background_color": "#FFFFFF",
+    "theme_color": "#C41A25",
+    "icons": [
+        {
+            "src": "/icons/icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/apple-touch-icon.png",
+            "sizes": "180x180",
+            "type": "image/png"
+        }
+    ]
+}

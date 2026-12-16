@@ -226,7 +226,7 @@ flowchart TD
 
 ## Fase 8 — PWA Readiness, Audit Keamanan Multi-Tenant & QA Gate (MVP Release)
 
-**Status:** `[ ] Belum Mulai`  
+**Status:** `[x] Selesai`  
 **Target:** Aplikasi siap dipakai operasional harian nyata oleh bisnis katering secara stabil, aman, dan nyaman di HP.
 
 ### Deliverables
