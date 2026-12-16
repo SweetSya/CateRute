@@ -86,3 +86,74 @@ export type Customer = {
     daily_orders_count?: number;
     created_at: string | null;
 };
+
+export type SubscriptionStatus =
+    | 'active'
+    | 'paused'
+    | 'completed'
+    | 'cancelled';
+
+export type SubscriptionTimeSlot = {
+    id: number;
+    subscription_id: number;
+    time_slot_id: number;
+    time_slot?: TimeSlot;
+    portions: number;
+    total_days: number;
+    start_date: string;
+    end_date: string;
+    is_active: boolean;
+};
+
+export type SubscriptionSkip = {
+    id: number;
+    subscription_id: number;
+    subscription_time_slot_id: number;
+    subscription_time_slot?: SubscriptionTimeSlot;
+    skip_date: string;
+    reason: string | null;
+};
+
+export type Subscription = {
+    id: number;
+    customer_id: number;
+    customer?: Customer;
+    subscription_plan_id: number | null;
+    plan?: SubscriptionPlan | null;
+    total_days: number;
+    operating_days: number[];
+    start_date: string;
+    end_date: string;
+    status: SubscriptionStatus;
+    notes: string | null;
+    time_slots?: SubscriptionTimeSlot[];
+    skips?: SubscriptionSkip[];
+    created_at: string | null;
+};
+
+export type DailyOrderStatus = 'pending' | 'confirmed' | 'cancelled';
+
+export type DailyOrder = {
+    id: number;
+    customer_id: number;
+    customer?: Customer;
+    time_slot_id: number;
+    time_slot?: TimeSlot;
+    order_date: string;
+    order_number: string | null;
+    menu_name: string | null;
+    portions: number;
+    dietary_notes: string | null;
+    dietary_tags?: DietaryTag[];
+    dietary_tag_ids?: number[];
+    address_override: string | null;
+    short_address_override: string | null;
+    landmark_override: string | null;
+    latitude_override: number | null;
+    longitude_override: number | null;
+    has_address_override: boolean;
+    total_price: number;
+    status: DailyOrderStatus;
+    notes: string | null;
+    created_at: string | null;
+};

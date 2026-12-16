@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Link, router, usePage } from '@inertiajs/vue3';
 import {
+    CalendarDays,
     ChefHat,
     ClipboardList,
     LayoutDashboard,
@@ -16,11 +17,14 @@ import { Badge } from '@/components/ui/badge';
 import { useKitchen } from '@/composables/useKitchen';
 import { dashboard, logout } from '@/routes';
 import { index as customersIndex } from '@/routes/customers';
+import { index as dailyOrdersIndex } from '@/routes/daily-orders';
 import { index as kitchenSheetIndex } from '@/routes/kitchen-sheet';
 import { index as settingsIndex } from '@/routes/settings';
+import { index as subscriptionsIndex } from '@/routes/subscriptions';
 
 const page = usePage();
-const { user, kitchen, isManager } = useKitchen();
+const { user, kitchen, isManager, supportsSubscriptions, supportsDailyOrders } =
+    useKitchen();
 
 type SidebarItem = {
     key: string;
@@ -49,7 +53,7 @@ const navItems = computed<SidebarItem[]>(() => {
         ];
     }
 
-    return [
+    const items: SidebarItem[] = [
         {
             key: 'dashboard',
             label: 'Beranda',
@@ -62,18 +66,27 @@ const navItems = computed<SidebarItem[]>(() => {
             href: customersIndex.url(),
             icon: Users,
         },
-        {
-            key: 'orders',
-            label:
-                kitchen.value?.order_mode === 'daily_order'
-                    ? 'Order Harian'
-                    : kitchen.value?.order_mode === 'subscription'
-                      ? 'Langganan'
-                      : 'Langganan & Order',
-            href: null,
+    ];
+
+    if (supportsSubscriptions.value) {
+        items.push({
+            key: 'subscriptions',
+            label: 'Langganan Tetap',
+            href: subscriptionsIndex.url(),
+            icon: CalendarDays,
+        });
+    }
+
+    if (supportsDailyOrders.value) {
+        items.push({
+            key: 'daily-orders',
+            label: 'Order Harian (PO)',
+            href: dailyOrdersIndex.url(),
             icon: ClipboardList,
-            badge: 'Fase 4',
-        },
+        });
+    }
+
+    items.push(
         {
             key: 'kitchen-sheet',
             label: 'Kitchen Sheet',
@@ -100,7 +113,9 @@ const navItems = computed<SidebarItem[]>(() => {
             href: settingsIndex.url(),
             icon: Settings,
         },
-    ];
+    );
+
+    return items;
 });
 
 function isActive(href: string | null): boolean {

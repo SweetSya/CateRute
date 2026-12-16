@@ -1,6 +1,14 @@
 <script setup lang="ts">
 import { Link, router } from '@inertiajs/vue3';
-import { LogOut, Printer, Settings, Store, Users } from 'lucide-vue-next';
+import {
+    CalendarDays,
+    ClipboardList,
+    LogOut,
+    Printer,
+    Settings,
+    Store,
+    Users,
+} from 'lucide-vue-next';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
@@ -14,7 +22,9 @@ import {
 import { useKitchen } from '@/composables/useKitchen';
 import { logout } from '@/routes';
 import { index as customersIndex } from '@/routes/customers';
+import { index as dailyOrdersIndex } from '@/routes/daily-orders';
 import { index as settingsIndex } from '@/routes/settings';
+import { index as subscriptionsIndex } from '@/routes/subscriptions';
 
 const props = defineProps<{
     open: boolean;
@@ -24,7 +34,8 @@ const emit = defineEmits<{
     'update:open': [value: boolean];
 }>();
 
-const { user, kitchen, isManager } = useKitchen();
+const { user, kitchen, isManager, supportsSubscriptions, supportsDailyOrders } =
+    useKitchen();
 
 function handleLogout(): void {
     emit('update:open', false);
@@ -74,6 +85,30 @@ function handleLogout(): void {
                     <span class="flex items-center gap-2.5">
                         <Users class="size-4 text-primary" />
                         <span>Pelanggan</span>
+                    </span>
+                </Link>
+
+                <Link
+                    v-if="isManager && supportsSubscriptions"
+                    :href="subscriptionsIndex.url()"
+                    class="flex items-center justify-between rounded-xl border border-border bg-white px-3.5 py-3 text-sm font-medium text-foreground transition-colors hover:bg-primary-soft hover:text-primary-dark"
+                    @click="emit('update:open', false)"
+                >
+                    <span class="flex items-center gap-2.5">
+                        <CalendarDays class="size-4 text-primary" />
+                        <span>Langganan Tetap</span>
+                    </span>
+                </Link>
+
+                <Link
+                    v-if="isManager && supportsDailyOrders"
+                    :href="dailyOrdersIndex.url()"
+                    class="flex items-center justify-between rounded-xl border border-border bg-white px-3.5 py-3 text-sm font-medium text-foreground transition-colors hover:bg-primary-soft hover:text-primary-dark"
+                    @click="emit('update:open', false)"
+                >
+                    <span class="flex items-center gap-2.5">
+                        <ClipboardList class="size-4 text-primary" />
+                        <span>Order Harian (PO)</span>
                     </span>
                 </Link>
 

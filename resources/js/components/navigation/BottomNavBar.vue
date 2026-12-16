@@ -11,14 +11,16 @@ import { computed } from 'vue';
 import type { Component } from 'vue';
 import { useKitchen } from '@/composables/useKitchen';
 import { dashboard } from '@/routes';
+import { index as dailyOrdersIndex } from '@/routes/daily-orders';
 import { index as kitchenSheetIndex } from '@/routes/kitchen-sheet';
+import { index as subscriptionsIndex } from '@/routes/subscriptions';
 
 const emit = defineEmits<{
     openMore: [];
 }>();
 
 const page = usePage();
-const { isManager } = useKitchen();
+const { isManager, supportsSubscriptions, supportsDailyOrders } = useKitchen();
 
 type NavItem = {
     key: string;
@@ -48,6 +50,14 @@ const items = computed<NavItem[]>(() => {
         ];
     }
 
+    const primaryOrderHref = supportsDailyOrders.value
+        ? dailyOrdersIndex.url()
+        : subscriptionsIndex.url();
+    const primaryOrderLabel =
+        supportsSubscriptions.value && !supportsDailyOrders.value
+            ? 'Langganan'
+            : 'Pesanan';
+
     return [
         {
             key: 'dashboard',
@@ -57,10 +67,9 @@ const items = computed<NavItem[]>(() => {
         },
         {
             key: 'orders',
-            label: 'Pesanan',
-            href: null,
+            label: primaryOrderLabel,
+            href: primaryOrderHref,
             icon: ClipboardList,
-            comingSoon: true,
         },
         {
             key: 'kitchen-sheet',

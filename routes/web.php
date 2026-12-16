@@ -3,9 +3,11 @@
 use App\Http\Controllers\Web\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Web\CourierController;
 use App\Http\Controllers\Web\CustomerController;
+use App\Http\Controllers\Web\DailyOrderController;
 use App\Http\Controllers\Web\DashboardController;
 use App\Http\Controllers\Web\KitchenSheetController;
 use App\Http\Controllers\Web\SettingsController;
+use App\Http\Controllers\Web\SubscriptionController;
 use App\Models\User;
 use App\Services\Domain\AuthService;
 use Illuminate\Http\RedirectResponse;
@@ -43,6 +45,19 @@ Route::middleware(['auth', 'kitchen.active'])->group(function (): void {
         Route::get('/create', [CustomerController::class, 'create'])->name('create');
         Route::get('/{customer}', [CustomerController::class, 'show'])->name('show');
         Route::get('/{customer}/edit', [CustomerController::class, 'edit'])->name('edit');
+    });
+
+    Route::middleware('role:owner,admin')->prefix('subscriptions')->name('subscriptions.')->group(function (): void {
+        Route::get('/', [SubscriptionController::class, 'index'])->name('index');
+        Route::get('/create', [SubscriptionController::class, 'create'])->name('create');
+        Route::get('/{subscription}', [SubscriptionController::class, 'show'])->name('show');
+        Route::get('/{subscription}/edit', [SubscriptionController::class, 'edit'])->name('edit');
+    });
+
+    Route::middleware('role:owner,admin')->prefix('daily-orders')->name('daily-orders.')->group(function (): void {
+        Route::get('/', [DailyOrderController::class, 'index'])->name('index');
+        Route::get('/create', [DailyOrderController::class, 'create'])->name('create');
+        Route::get('/{dailyOrder}/edit', [DailyOrderController::class, 'edit'])->name('edit');
     });
 
     Route::get('/kitchen-sheet', [KitchenSheetController::class, 'index'])

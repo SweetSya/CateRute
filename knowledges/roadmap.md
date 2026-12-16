@@ -132,7 +132,7 @@ flowchart TD
 
 ## Fase 4 — Dual Model Pesanan: Langganan + Skip (F-03, F-04) & Order Harian / PO (F-03B)
 
-**Status:** `[ ] Belum Mulai`  
+**Status:** `[x] Selesai`  
 **Target:** Kedua sumber pesanan (pelanggan tetap langganan & order harian berbasis PO) berjalan mulus dan siap masuk ke operasional harian.
 
 ### Deliverables
@@ -144,9 +144,9 @@ flowchart TD
   - Frontend: `Pages/DailyOrders/` (`index.vue` dengan filter tanggal & kloter + tombol *Quick Add*, `create.vue`, `edit.vue`, `api.ts`, `skeletons.vue`, `components/DailyOrderForm.vue`, `AddressOverrideSection.vue`).
 
 ### Definition of Done (DoD)
-- [ ] Unit & feature test membuktikan: skip 1 slot saja hanya memperpanjang `end_date` slot tersebut +1 hari operasional; skip seharian memperpanjang semua slot aktif.
-- [ ] Order harian otomatis mem-prefill pantangan pelanggan namun bisa diubah khusus untuk order hari itu saja tanpa mengubah profil pelanggan.
-- [ ] Semua relasi (`customer_id`, `time_slot_id`, `subscription_plan_id`, `dietary_tag_ids`) tervalidasi dalam `kitchen_id` yang sama.
+- [x] Unit & feature test membuktikan: skip 1 slot saja hanya memperpanjang `end_date` slot tersebut +1 hari operasional; skip seharian memperpanjang semua slot aktif.
+- [x] Order harian otomatis mem-prefill pantangan pelanggan namun bisa diubah khusus untuk order hari itu saja tanpa mengubah profil pelanggan.
+- [x] Semua relasi (`customer_id`, `time_slot_id`, `subscription_plan_id`, `dietary_tag_ids`) tervalidasi dalam `kitchen_id` yang sama.
 
 ---
 

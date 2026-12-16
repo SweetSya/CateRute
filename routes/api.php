@@ -2,10 +2,13 @@
 
 use App\Http\Controllers\Api\CoordinateController;
 use App\Http\Controllers\Api\CustomerController;
+use App\Http\Controllers\Api\DailyOrderController;
 use App\Http\Controllers\Api\DietaryTagController;
 use App\Http\Controllers\Api\FileController;
 use App\Http\Controllers\Api\KitchenSettingController;
+use App\Http\Controllers\Api\SubscriptionController;
 use App\Http\Controllers\Api\SubscriptionPlanController;
+use App\Http\Controllers\Api\SubscriptionSkipController;
 use App\Http\Controllers\Api\TeamMemberController;
 use App\Http\Controllers\Api\TimeSlotController;
 use Illuminate\Support\Facades\Route;
@@ -22,6 +25,19 @@ Route::middleware(['web', 'auth', 'kitchen.active'])->group(function (): void {
         Route::apiResource('customers', CustomerController::class)
             ->only(['index', 'show', 'store', 'update', 'destroy'])
             ->names('api.customers');
+
+        Route::apiResource('subscriptions', SubscriptionController::class)
+            ->only(['index', 'show', 'store', 'update', 'destroy'])
+            ->names('api.subscriptions');
+        Route::post('/subscriptions/{subscription}/skips', [SubscriptionSkipController::class, 'store'])
+            ->name('api.subscriptions.skips.store');
+        Route::delete('/subscription-skips/{subscriptionSkip}', [SubscriptionSkipController::class, 'destroy'])
+            ->name('api.subscription-skips.destroy');
+
+        Route::apiResource('daily-orders', DailyOrderController::class)
+            ->only(['index', 'show', 'store', 'update', 'destroy'])
+            ->parameters(['daily-orders' => 'dailyOrder'])
+            ->names('api.daily-orders');
     });
 
     Route::middleware('role:owner,admin')->prefix('settings')->name('api.settings.')->group(function (): void {
