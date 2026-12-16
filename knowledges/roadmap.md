@@ -61,7 +61,7 @@ flowchart TD
 
 ## Fase 1 — Fondasi Frontend, Design System (`#C41A25` / `#751A18` / `#FFF`) & Auth
 
-**Status:** `[ ] Belum Mulai`  
+**Status:** `[x] Selesai`  
 **Target:** Kerangka Frontend siap pakai dengan **shadcn-vue**, komponen `ui/` terpadu, navigasi **mobile-first** (*bottom nav bar*), dan halaman Login terikat dapur.
 
 ### Deliverables
@@ -80,10 +80,10 @@ flowchart TD
   - Redirect otomatis pasca login berdasarkan `role`: `courier` → `/courier`, `kitchen_staff` → `/kitchen-sheet`, `owner`/`admin` → `/dashboard`.
 
 ### Definition of Done (DoD)
-- [ ] Login berhasil mengikat sesi ke `user.kitchen_id`; user dari dapur tidak aktif ditolak.
-- [ ] Bottom Navigation Bar tampil rapi di viewport mobile (`360px`–`767px`) dan berpindah ke Sidebar di desktop (`>= 768px`).
-- [ ] `AppInput` (terutama mode `nominal` & `phone`) dan `AppDropdown` berfungsi penuh dengan validasi error dari Laravel.
-- [ ] `npm run types:check`, `npm run check`, `npm run build`, dan Pest Auth tests lulus.
+- [x] Login berhasil mengikat sesi ke `user.kitchen_id`; user dari dapur tidak aktif ditolak.
+- [x] Bottom Navigation Bar tampil rapi di viewport mobile (`360px`–`767px`) dan berpindah ke Sidebar di desktop (`>= 768px`).
+- [x] `AppInput` (terutama mode `nominal` & `phone`) dan `AppDropdown` berfungsi penuh dengan validasi error dari Laravel.
+- [x] `npm run types:check`, `npm run check`, `npm run build`, dan Pest Auth tests lulus.
 
 ---
 
