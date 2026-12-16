@@ -64,3 +64,25 @@ export type TeamMember = {
     max_stops_override: number | null;
     is_active: boolean;
 };
+
+export type Customer = {
+    id: number;
+    name: string;
+    phone: string;
+    whatsapp_url: string;
+    address: string;
+    short_address: string | null;
+    landmark: string | null;
+    latitude: number;
+    longitude: number;
+    maps_url: string;
+    raw_maps_url: string | null;
+    dietary_notes: string | null;
+    dietary_tags?: DietaryTag[];
+    dietary_tag_ids?: number[];
+    is_vip: boolean;
+    is_active: boolean;
+    subscriptions_count?: number;
+    daily_orders_count?: number;
+    created_at: string | null;
+};

@@ -2,9 +2,21 @@
 
 namespace App\Services\Reusable;
 
+use Illuminate\Support\Facades\Http;
+
 class CoordinateParserService
 {
     private const float EARTH_RADIUS_KM = 6371.0;
+
+    /**
+     * Allow-listed short-link hosts for safe redirect resolution (SSRF protection).
+     *
+     * @var array<int, string>
+     */
+    private const array ALLOWED_SHORT_HOSTS = [
+        'maps.app.goo.gl',
+        'goo.gl',
+    ];
 
     /**
      * Parse latitude and longitude from raw coordinates or WhatsApp/Google Maps URLs.
@@ -44,6 +56,48 @@ class CoordinateParserService
                     ];
                 }
             }
+        }
+
+        return null;
+    }
+
+    /**
+     * Parse coordinates directly or resolve allow-listed Google Maps short URLs (maps.app.goo.gl / goo.gl).
+     *
+     * @return array{latitude: float, longitude: float}|null
+     */
+    public function parseOrResolve(string $input): ?array
+    {
+        $direct = $this->parse($input);
+
+        if ($direct !== null) {
+            return $direct;
+        }
+
+        $trimmed = trim($input);
+        $host = parse_url($trimmed, PHP_URL_HOST);
+        $scheme = parse_url($trimmed, PHP_URL_SCHEME);
+
+        if (! is_string($host) || ! in_array(strtolower($host), self::ALLOWED_SHORT_HOSTS, true)) {
+            return null;
+        }
+
+        if (! is_string($scheme) || ! in_array(strtolower($scheme), ['http', 'https'], true)) {
+            return null;
+        }
+
+        try {
+            $response = Http::timeout(5)
+                ->withOptions(['allow_redirects' => false])
+                ->get($trimmed);
+
+            $location = $response->header('Location');
+
+            if ($location !== '') {
+                return $this->parse($location);
+            }
+        } catch (\Throwable) {
+            return null;
         }
 
         return null;

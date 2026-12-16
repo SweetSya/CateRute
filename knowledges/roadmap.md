@@ -110,7 +110,7 @@ flowchart TD
 
 ## Fase 3 — Profil Pelanggan & Map Picker Zero-Cost (F-02)
 
-**Status:** `[ ] Belum Mulai`  
+**Status:** `[x] Selesai`  
 **Target:** Admin dapat mengelola database pelanggan beserta koordinat akurat tanpa biaya API peta (Leaflet + OpenStreetMap + parser Share Location WA).
 
 ### Deliverables
@@ -124,9 +124,9 @@ flowchart TD
   - Input tag pantangan default via `AppDropdown` (`multiple`) + `dietary_notes`.
 
 ### Definition of Done (DoD)
-- [ ] Paste link Share Location WA / Google Maps mengisi `latitude` & `longitude` akurat dan menggerakkan marker peta.
-- [ ] Validasi menolak `dietary_tag_ids` milik dapur lain (`422`).
-- [ ] Pest feature tests CRUD pelanggan & isolasi tenant lulus.
+- [x] Paste link Share Location WA / Google Maps mengisi `latitude` & `longitude` akurat dan menggerakkan marker peta.
+- [x] Validasi menolak `dietary_tag_ids` milik dapur lain (`422`).
+- [x] Pest feature tests CRUD pelanggan & isolasi tenant lulus.
 
 ---
 

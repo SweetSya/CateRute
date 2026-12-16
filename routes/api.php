@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Api\CoordinateController;
+use App\Http\Controllers\Api\CustomerController;
 use App\Http\Controllers\Api\DietaryTagController;
 use App\Http\Controllers\Api\FileController;
 use App\Http\Controllers\Api\KitchenSettingController;
@@ -13,6 +15,14 @@ Route::middleware(['web', 'auth', 'kitchen.active'])->group(function (): void {
     Route::get('/files/private/{path}', [FileController::class, 'showPrivate'])
         ->where('path', '.*')
         ->name('api.files.private.show');
+
+    Route::post('/coordinates/parse', [CoordinateController::class, 'parse'])->name('api.coordinates.parse');
+
+    Route::middleware('role:owner,admin')->group(function (): void {
+        Route::apiResource('customers', CustomerController::class)
+            ->only(['index', 'show', 'store', 'update', 'destroy'])
+            ->names('api.customers');
+    });
 
     Route::middleware('role:owner,admin')->prefix('settings')->name('api.settings.')->group(function (): void {
         Route::get('/kitchen', [KitchenSettingController::class, 'show'])->name('kitchen.show');

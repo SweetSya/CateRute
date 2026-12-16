@@ -15,6 +15,7 @@ import type { Component } from 'vue';
 import { Badge } from '@/components/ui/badge';
 import { useKitchen } from '@/composables/useKitchen';
 import { dashboard, logout } from '@/routes';
+import { index as customersIndex } from '@/routes/customers';
 import { index as kitchenSheetIndex } from '@/routes/kitchen-sheet';
 import { index as settingsIndex } from '@/routes/settings';
 
@@ -58,9 +59,8 @@ const navItems = computed<SidebarItem[]>(() => {
         {
             key: 'customers',
             label: 'Pelanggan',
-            href: null,
+            href: customersIndex.url(),
             icon: Users,
-            badge: 'Fase 3',
         },
         {
             key: 'orders',

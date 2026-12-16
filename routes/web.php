@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Web\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Web\CourierController;
+use App\Http\Controllers\Web\CustomerController;
 use App\Http\Controllers\Web\DashboardController;
 use App\Http\Controllers\Web\KitchenSheetController;
 use App\Http\Controllers\Web\SettingsController;
@@ -36,6 +37,13 @@ Route::middleware(['auth', 'kitchen.active'])->group(function (): void {
     Route::get('/settings', [SettingsController::class, 'index'])
         ->middleware('role:owner,admin')
         ->name('settings.index');
+
+    Route::middleware('role:owner,admin')->prefix('customers')->name('customers.')->group(function (): void {
+        Route::get('/', [CustomerController::class, 'index'])->name('index');
+        Route::get('/create', [CustomerController::class, 'create'])->name('create');
+        Route::get('/{customer}', [CustomerController::class, 'show'])->name('show');
+        Route::get('/{customer}/edit', [CustomerController::class, 'edit'])->name('edit');
+    });
 
     Route::get('/kitchen-sheet', [KitchenSheetController::class, 'index'])
         ->middleware('role:owner,admin,kitchen_staff')
