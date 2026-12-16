@@ -152,7 +152,7 @@ flowchart TD
 
 ## Fase 5 — Sinkronisasi Harian & Daftar Produksi Dapur / Kitchen Sheet (F-05)
 
-**Status:** `[ ] Belum Mulai`  
+**Status:** `[x] Selesai`  
 **Target:** Tim dapur & admin mendapatkan rekap masakan harian otomatis per *Time Slot* yang menyatukan seluruh pesanan aktif (Langganan + Order Harian) dengan rincian pantangan anti *human error*.
 
 ### Deliverables
@@ -165,9 +165,9 @@ flowchart TD
   - Desain ramah layar dapur/tablet: angka total porsi besar, badge pantangan kontras tinggi, tombol *Refresh Sync*.
 
 ### Definition of Done (DoD)
-- [ ] Sinkronisasi bersifat idempoten (dipanggil berkali-kali tidak menghasilkan duplikat `deliveries`).
-- [ ] Penambahan `skip` atau pembatalan `daily_order` sebelum batch dikunci otomatis menghapus/membatalkan baris `deliveries` terkait.
-- [ ] Pest test memverifikasi rekap akurat pada ketiga `order_mode`: `subscription`, `daily_order`, dan `hybrid`.
+- [x] Sinkronisasi bersifat idempoten (dipanggil berkali-kali tidak menghasilkan duplikat `deliveries`).
+- [x] Penambahan `skip` atau pembatalan `daily_order` sebelum batch dikunci otomatis menghapus/membatalkan baris `deliveries` terkait.
+- [x] Pest test memverifikasi rekap akurat pada ketiga `order_mode`: `subscription`, `daily_order`, dan `hybrid`.
 
 ---
 

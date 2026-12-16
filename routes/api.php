@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\DailyOrderController;
 use App\Http\Controllers\Api\DietaryTagController;
 use App\Http\Controllers\Api\FileController;
 use App\Http\Controllers\Api\KitchenSettingController;
+use App\Http\Controllers\Api\KitchenSheetController;
 use App\Http\Controllers\Api\SubscriptionController;
 use App\Http\Controllers\Api\SubscriptionPlanController;
 use App\Http\Controllers\Api\SubscriptionSkipController;
@@ -20,6 +21,10 @@ Route::middleware(['web', 'auth', 'kitchen.active'])->group(function (): void {
         ->name('api.files.private.show');
 
     Route::post('/coordinates/parse', [CoordinateController::class, 'parse'])->name('api.coordinates.parse');
+
+    Route::middleware('role:owner,admin,kitchen_staff')->group(function (): void {
+        Route::get('/kitchen-sheet', [KitchenSheetController::class, 'show'])->name('api.kitchen-sheet.show');
+    });
 
     Route::middleware('role:owner,admin')->group(function (): void {
         Route::apiResource('customers', CustomerController::class)
